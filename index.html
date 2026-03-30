@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shining Stars Farmhouse — Luxury private farmhouse rental in Karachi. Pool, lawn, AC rooms, BBQ. Book via WhatsApp or call." />
+  <title>Shining Stars Farmhouse | Luxury Farmhouse for Rent in Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+  <link rel="preload" href="https://cdn.tailwindcss.com" as="script" />
+  <link
+    rel="preload"
+    as="image"
+    href="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.02.jpeg"
+    fetchpriority="high"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#fdfbf7', 100: '#f7f3eb', 200: '#ede6d8' },
+            gold: { 400: '#c9a962', 500: '#b8943d', 600: '#9a7829' },
+            forest: { 800: '#1a2e1f', 900: '#0f1a12' }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: auto; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    body {
+      background: linear-gradient(180deg, #fdfbf7 0%, #f7f3eb 50%, #fdfbf7 100%);
+    }
+    ::selection {
+      background: rgba(201, 169, 98, 0.38);
+      color: #0f1a12;
+    }
+
+    /* Scroll reveals — lightweight (no blur / 3D) */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .section-reveal.is-visible .reveal-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .section-reveal.is-visible .reveal-item:nth-child(2) { transition-delay: 0.03s; }
+    .section-reveal.is-visible .reveal-item:nth-child(3) { transition-delay: 0.06s; }
+    .section-reveal.is-visible .reveal-item:nth-child(4) { transition-delay: 0.09s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(15, 26, 18, 0.82);
+      border-color: rgba(201, 169, 98, 0.15);
+      box-shadow: 0 12px 40px -12px rgba(15, 26, 18, 0.45);
+    }
+
+    /* Hero — backgrounds in /hero-images/ + transition mode per slide (hero-tx-0 …, index wraps) */
+    .hero-bg {
+      position: relative;
+      isolation: isolate;
+      background: #0f1a12;
+    }
+    .hero-bg-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 0;
+      background: #1a2e1f;
+      will-change: opacity, transform;
+    }
+    .hero-bg-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .hero-bg-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1);
+    }
+    @media (min-width: 768px) {
+      .hero-bg-slide img { object-position: center 40%; }
+    }
+    /* Default crossfade */
+    #hero-bg-slides.hero-tx-0 .hero-bg-slide {
+      transition: opacity 1.25s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    /* Cinematic zoom settle */
+    #hero-bg-slides.hero-tx-1 .hero-bg-slide {
+      transition: opacity 1.15s ease-out;
+    }
+    #hero-bg-slides.hero-tx-1 .hero-bg-slide img {
+      transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #hero-bg-slides.hero-tx-1 .hero-bg-slide.is-active img { transform: scale(1); }
+    #hero-bg-slides.hero-tx-1 .hero-bg-slide:not(.is-active) img { transform: scale(1.09); }
+    /* Rise from below */
+    #hero-bg-slides.hero-tx-2 .hero-bg-slide {
+      transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #hero-bg-slides.hero-tx-2 .hero-bg-slide:not(.is-active) { transform: translate3d(0, 2.5%, 0); }
+    #hero-bg-slides.hero-tx-2 .hero-bg-slide.is-active { transform: translate3d(0, 0, 0); }
+    /* Quick snap fade */
+    #hero-bg-slides.hero-tx-3 .hero-bg-slide {
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Drift from left */
+    #hero-bg-slides.hero-tx-4 .hero-bg-slide {
+      transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    #hero-bg-slides.hero-tx-4 .hero-bg-slide:not(.is-active) { transform: translate3d(-2.5%, 0, 0); }
+    #hero-bg-slides.hero-tx-4 .hero-bg-slide.is-active { transform: translate3d(0, 0, 0); }
+    /* Gentle scale + fade */
+    #hero-bg-slides.hero-tx-5 .hero-bg-slide {
+      transition: opacity 1.2s ease-in-out, transform 1.25s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    #hero-bg-slides.hero-tx-5 .hero-bg-slide:not(.is-active) { transform: scale(1.03); }
+    #hero-bg-slides.hero-tx-5 .hero-bg-slide.is-active { transform: scale(1); }
+    /* Overlays: readability (above slides, below copy z-10) */
+    .hero-overlay-stack {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-overlay-stack .hero-overlay-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        165deg,
+        rgba(8, 15, 10, 0.32) 0%,
+        rgba(15, 26, 18, 0.18) 42%,
+        rgba(10, 18, 12, 0.4) 100%
+      );
+    }
+    .hero-overlay-stack .hero-overlay-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 95% 75% at 50% 85%, rgba(0, 0, 0, 0.36) 0%, transparent 62%);
+    }
+    .hero-overlay-stack .hero-overlay-edge {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.28) 0%, transparent 48%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-slide,
+      .hero-bg-slide img {
+        transition: none !important;
+        transform: none !important;
+      }
+      #hero-bg-slides.hero-tx-1 .hero-bg-slide:not(.is-active) img { transform: scale(1); }
+    }
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @keyframes heroLine {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    .hero-animate {
+      opacity: 0;
+      animation: heroFadeUp 0.45s ease-out forwards;
+    }
+    .hero-animate-d1 { animation-delay: 0.04s; }
+    .hero-animate-d2 { animation-delay: 0.08s; }
+    .hero-animate-d3 { animation-delay: 0.12s; }
+    .hero-animate-d4 { animation-delay: 0.16s; }
+    .hero-animate-d5 { animation-delay: 0.2s; }
+    .hero-line {
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: center;
+      animation: heroLine 0.4s ease-out 0.05s forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animate {
+        opacity: 1;
+        animation: none;
+        filter: none;
+        transform: none;
+      }
+      .hero-line { opacity: 1; transform: none; animation: none; }
+    }
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.04) 2px, rgba(0, 0, 0, 0.04) 3px);
+    }
+    #lightbox {
+      transition: opacity 0.2s ease, visibility 0.2s;
+    }
+    #lightbox:not(.open) { opacity: 0; visibility: hidden; pointer-events: none; }
+    #lightbox.open { opacity: 1; visibility: visible; }
+    #lightbox-figure {
+      transition: opacity 0.2s ease;
+    }
+    #lightbox:not(.open) #lightbox-figure {
+      opacity: 0;
+    }
+    #lightbox.open #lightbox-figure {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #lightbox-figure { transition: none; }
+    }
+    .faq-item summary {
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+    .faq-item[open] summary .faq-icon { transform: rotate(180deg); }
+    .faq-item { transition: box-shadow 0.35s ease, border-color 0.35s ease; }
+
+    /* Premium surfaces & CTAs */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-shine::after {
+      display: none;
+    }
+    .btn-shine:hover {
+      box-shadow: 0 12px 28px -12px rgba(184, 148, 61, 0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-shine:hover { box-shadow: none; }
+    }
+    .card-lift {
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      box-shadow: 0 16px 32px -20px rgba(15, 26, 18, 0.14);
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a962, transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      #booking-modal .modal-panel { transition: none; }
+    }
+
+    /* —— Gallery: 3 across (md+), step by 1, infinite loop via JS + duplicate strip —— */
+    .gallery-carousel-clip {
+      --gallery-gap: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .gallery-carousel-clip {
+        --gallery-gap: 1rem;
+      }
+    }
+    .gallery-track {
+      display: flex;
+      gap: var(--gallery-gap);
+      transition: transform 0.42s cubic-bezier(0.25, 0.1, 0.25, 1);
+      will-change: transform;
+    }
+    .gallery-slide {
+      flex: 0 0 auto;
+      display: block;
+      min-width: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .reels-gallery .reels-video-shell {
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-height: min(72vh, 780px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .reels-gallery .reels-video-shell video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Reels: <video> is composited above siblings — keep arrows above + avoid control/click fights */
+    .reels-gallery .gallery-slider-wrap {
+      isolation: isolate;
+      padding-left: max(2.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2.75rem, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 768px) {
+      .reels-gallery .gallery-slider-wrap {
+        padding-left: 3.25rem;
+        padding-right: 3.25rem;
+      }
+    }
+    .reels-gallery .gallery-carousel-clip {
+      position: relative;
+      z-index: 0;
+    }
+    .reels-gallery .gallery-track,
+    .reels-gallery .gallery-slide {
+      position: relative;
+      z-index: 0;
+    }
+    .reels-gallery .reels-video-shell {
+      position: relative;
+      z-index: 0;
+    }
+    .reels-gallery .gallery-prev,
+    .reels-gallery .gallery-next {
+      z-index: 100;
+      pointer-events: auto;
+    }
+    .gallery-thumb {
+      border-radius: 0.875rem;
+      border: 1px solid rgba(220, 213, 198, 0.95);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(15, 26, 18, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-thumb:hover {
+      border-color: rgba(201, 169, 98, 0.5);
+      box-shadow: 0 12px 28px -16px rgba(15, 26, 18, 0.18);
+    }
+    .gallery-thumb:focus-visible {
+      outline: 2px solid #c9a962;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-track { transition-duration: 0.01ms; }
+    }
+
+    /* Amenities — compact cards, no duplicate reels promo */
+    #amenities .amenities-card {
+      transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    #amenities .amenities-card:hover {
+      border-color: rgba(201, 169, 98, 0.28);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #amenities .amenities-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 56px -28px rgba(0, 0, 0, 0.55);
+      }
+    }
+    .gallery-progress-fill {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    .gallery-progress-fill.gallery-progress-animate {
+      animation: galleryProgressFill 5s linear forwards;
+    }
+    @keyframes galleryProgressFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-progress-fill {
+        transform: scaleX(1);
+        animation: none;
+      }
+      .gallery-progress-fill.gallery-progress-animate {
+        animation: none;
+        transform: scaleX(1);
+      }
+    }
+    .gallery-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 9999px;
+      background: rgba(15, 26, 18, 0.2);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-dot:hover {
+      background: rgba(15, 26, 18, 0.35);
+    }
+    .gallery-dot.is-active {
+      background: #b8943d;
+      box-shadow: 0 0 0 2px rgba(201, 169, 98, 0.45);
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden bg-cream-50 text-forest-900 font-sans antialiased">
+  <!-- Header -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-forest-900/95">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 md:px-6">
+      <a href="#" class="font-display text-xl font-semibold tracking-tight text-cream-50 transition hover:text-gold-300 md:text-2xl">Shining Stars Farmhouse</a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-cream-100/95 md:flex">
+        <a href="#highlights" class="nav-link hover:text-gold-300">Highlights</a>
+        <a href="#gallery" class="nav-link hover:text-gold-300">Gallery</a>
+        <a href="#experience" class="nav-link hover:text-gold-300">Experiences</a>
+        <a href="#amenities" class="nav-link hover:text-gold-300">Amenities</a>
+        <a href="#location" class="nav-link hover:text-gold-300">Location</a>
+        <a href="#reviews" class="nav-link hover:text-gold-300">Reviews</a>
+        <a href="#faq" class="nav-link hover:text-gold-300">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="tel:+923070777389" class="hidden rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-cream-50 transition hover:border-gold-400/40 hover:bg-white/10 sm:inline-flex">Call</a>
+        <button type="button" class="open-booking-trigger btn-shine inline-flex items-center rounded-full bg-gradient-to-r from-gold-500 to-gold-600 px-4 py-2 text-xs font-semibold text-forest-900 shadow-lg md:text-sm">Book now</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero — five backgrounds in hero-images/; hero-tx-N sets transition style -->
+    <section class="hero-bg relative flex min-h-[100svh] items-center justify-center py-20 pt-24 md:py-24 md:pt-28 grain">
+      <div id="hero-bg-slides" class="hero-bg-slides pointer-events-none hero-tx-0" aria-hidden="true">
+        <div class="hero-bg-slide is-active">
+          <img src="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.02.jpeg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" loading="eager" />
+        </div>
+        <div class="hero-bg-slide">
+          <img src="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.24.jpeg" alt="" width="1920" height="1080" decoding="async" loading="lazy" />
+        </div>
+        <div class="hero-bg-slide">
+          <img src="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.25.jpeg" alt="" width="1920" height="1080" decoding="async" loading="lazy" />
+        </div>
+        <div class="hero-bg-slide">
+          <img src="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.06.jpeg" alt="" width="1920" height="1080" decoding="async" loading="lazy" />
+        </div>
+        <div class="hero-bg-slide">
+          <img src="hero-images/WhatsApp%20Image%202026-03-19%20at%2010.47.01.jpeg" alt="" width="1920" height="1080" decoding="async" loading="lazy" />
+        </div>
+      </div>
+      <div class="hero-overlay-stack" aria-hidden="true">
+        <div class="hero-overlay-base"></div>
+        <div class="hero-overlay-vignette"></div>
+        <div class="hero-overlay-edge"></div>
+      </div>
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-4 text-center md:px-6">
+        <div class="hero-line mx-auto mb-4 h-px w-20 rounded-full bg-gradient-to-r from-transparent via-gold-400/95 to-transparent shadow-[0_0_12px_rgba(201,169,98,0.35)]"></div>
+        <p class="hero-animate hero-animate-d1 mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] md:text-sm">Karachi · Private · Premium</p>
+        <h1 class="hero-animate hero-animate-d2 font-display text-4xl font-semibold leading-[1.12] text-cream-50 [text-shadow:0_2px_4px_rgba(0,0,0,0.45),0_8px_40px_rgba(0,0,0,0.45)] md:text-5xl lg:text-[3.35rem] lg:leading-[1.08] xl:text-6xl">
+          Shining Stars Farmhouse — Luxury Farmhouse for Rent in Karachi
+        </h1>
+        <p class="hero-animate hero-animate-d3 mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-cream-100 [text-shadow:0_1px_18px_rgba(0,0,0,0.5)] md:text-lg">
+          Private pool, spacious lawn, and premium comfort — perfect for family getaways, birthday parties, and unforgettable events.
+        </p>
+        <div class="hero-animate hero-animate-d4 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+          <button type="button" class="open-booking-trigger btn-shine inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-500 to-gold-600 px-8 py-3.5 text-sm font-semibold text-forest-900 shadow-[0_8px_28px_-6px_rgba(0,0,0,0.45)]">Book now</button>
+          <a href="tel:+923070777389" class="inline-flex items-center justify-center rounded-full border border-white/45 bg-black/25 px-8 py-3.5 text-sm font-semibold text-cream-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[2px] transition hover:border-gold-300/50 hover:bg-black/35">Call</a>
+        </div>
+        <p class="hero-animate hero-animate-d5 mt-9 flex items-center justify-center gap-2.5 text-sm font-medium text-cream-100/95 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+          <span class="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.65)]" aria-hidden="true"></span>
+          Available for day, night, and full-day bookings
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Quick Highlights -->
+    <section id="highlights" class="relative -mt-8 px-4 md:px-6">
+      <div class="section-reveal mx-auto max-w-6xl rounded-3xl border border-cream-200/90 bg-white p-6 shadow-[0_32px_64px_-28px_rgba(15,26,18,0.12)] md:p-10">
+        <h2 class="reveal-item font-display text-center text-2xl font-semibold text-forest-900 md:text-3xl">Why guests love us</h2>
+        <p class="reveal-item mx-auto mt-2 max-w-2xl text-center text-sm text-forest-900/70">Pool, lawn, games, luxury interiors, and full comfort — everything for families, parties, and getaways in one private estate.</p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Private swimming pool</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Kids’ pool section</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Fully air-conditioned rooms</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">BBQ &amp; outdoor dining</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Large green lawn &amp; garden</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Gated private estate &amp; 24/7 security</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Free parking</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Spacious living lounge &amp; luxury interiors</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Fully equipped kitchen</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Luxury bedrooms</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Backup electricity</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Outdoor seating</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Swing chairs</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Family sitting areas</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Indoor &amp; outdoor games</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Cricket &amp; football areas</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Kids’ play area with slides &amp; swings</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Caretaker on site</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Easy access location</span>
+          </li>
+          <li class="reveal-item flex items-start gap-2.5 rounded-2xl bg-gradient-to-br from-cream-50 to-white p-3.5 ring-1 ring-cream-200/90 transition hover:ring-gold-400/30 md:p-4">
+            <span class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">✦</span>
+            <span class="text-sm font-medium leading-snug text-forest-900 md:text-[0.9375rem]">Mini zoo</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Gallery — one carousel per amenity (matches Amenities section) -->
+    <section id="gallery" class="overflow-x-clip overflow-y-visible bg-gradient-to-b from-cream-100/50 via-cream-50 to-white py-14 md:py-20">
+      <div class="section-reveal mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 text-center sm:px-6 lg:px-10">
+        <p class="reveal-item text-xs font-semibold uppercase tracking-[0.35em] text-gold-600">Visual journey</p>
+        <h2 class="reveal-item font-display mt-2 bg-gradient-to-br from-forest-900 via-forest-800 to-forest-900 bg-clip-text text-3xl font-semibold text-transparent md:text-5xl">Gallery</h2>
+        <p class="reveal-item mx-auto mt-4 max-w-2xl text-forest-900/70">Browse photos and reels by category — same groupings as amenities. Carousels advance one item at a time; swipe or use arrows. Tap photos for full size; reels play inline.</p>
+      </div>
+
+      <div class="mt-8 space-y-10 md:mt-12 md:space-y-14">
+        <!-- Swimming & pools -->
+        <div id="gallery-pools" class="amenity-gallery section-reveal" role="region" aria-roledescription="carousel" aria-label="Swimming and pools photo gallery" tabindex="0">
+          <div class="mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 sm:px-6 lg:px-10">
+            <h3 class="reveal-item mb-6 text-left font-display text-2xl font-semibold text-forest-900 md:text-3xl">Swimming &amp; pools</h3>
+            <div class="reveal-item overflow-visible rounded-3xl border border-cream-200/90 bg-white p-5 shadow-[0_28px_64px_-32px_rgba(15,26,18,0.14)] ring-1 ring-cream-100/80 md:p-8">
+              <div class="gallery-slider-wrap relative min-w-0 rounded-2xl bg-cream-50/50 px-1 pb-1 pt-1 md:px-2">
+                <button type="button" class="gallery-prev group absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Previous slide">
+                  <svg class="h-5 w-5 translate-x-[-1px] transition group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="gallery-carousel-clip relative overflow-hidden rounded-xl">
+                  <div class="gallery-track">
+                    <article class="gallery-slide is-active" aria-hidden="false">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.13.jpeg" data-alt="Swimming pool at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.13.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" fetchpriority="low" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.14 (1).jpeg" data-alt="Pool area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.14 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.14 (2).jpeg" data-alt="Pool and outdoor space at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.14 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.14.jpeg" data-alt="Swimming pool at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.14.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.15 (1).jpeg" data-alt="Pool deck at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.15 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.15 (2).jpeg" data-alt="Pool and garden at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.15 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="pools/WhatsApp Image 2026-03-19 at 10.47.15.jpeg" data-alt="Evening pool at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="pools/WhatsApp Image 2026-03-19 at 10.47.15.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                  </div>
+                </div>
+                <button type="button" class="gallery-next group absolute right-0 top-1/2 z-20 flex h-11 w-11 translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Next slide">
+                  <svg class="h-5 w-5 translate-x-[1px] transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 border-t border-cream-100 pt-6">
+                <div class="gallery-dots flex items-center justify-center gap-2.5" role="tablist" aria-label="Photo sets for this category"></div>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-500">Set</span>
+                    <p class="font-display text-2xl tabular-nums text-forest-900">
+                      <span class="gallery-current">1</span><span class="mx-1.5 text-base font-normal text-forest-400">/</span><span class="gallery-total text-lg text-forest-600">7</span>
+                    </p>
+                    <button type="button" class="gallery-open inline-flex items-center gap-2 rounded-full border border-forest-900/15 bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800" aria-label="Open first photo of this category in full screen" title="Full screen">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M9 3H5a2 2 0 0 0-2 2v4m6 12H5a2 2 0 0 1-2-2v-4m16-6V5a2 2 0 0 0-2-2h-4m6 16v-4a2 2 0 0 1-2-2h-4" stroke-linecap="round" />
+                      </svg>
+                      Full view
+                    </button>
+                  </div>
+                  <div class="relative h-1.5 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-cream-300/90 sm:max-w-xl">
+                    <div class="gallery-progress-fill h-full w-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-amber-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indoor area -->
+        <div id="gallery-indoor" class="amenity-gallery section-reveal" role="region" aria-roledescription="carousel" aria-label="Indoor area photo gallery" tabindex="0">
+          <div class="mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 sm:px-6 lg:px-10">
+            <h3 class="reveal-item mb-6 text-left font-display text-2xl font-semibold text-forest-900 md:text-3xl">Indoor area</h3>
+            <div class="reveal-item overflow-visible rounded-3xl border border-cream-200/90 bg-white p-5 shadow-[0_28px_64px_-32px_rgba(15,26,18,0.14)] ring-1 ring-cream-100/80 md:p-8">
+              <div class="gallery-slider-wrap relative min-w-0 rounded-2xl bg-cream-50/50 px-1 pb-1 pt-1 md:px-2">
+                <button type="button" class="gallery-prev group absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Previous slide">
+                  <svg class="h-5 w-5 translate-x-[-1px] transition group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="gallery-carousel-clip relative overflow-hidden rounded-xl">
+                  <div class="gallery-track">
+                    <article class="gallery-slide is-active" aria-hidden="false">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.40.56 (1).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.40.56 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" fetchpriority="low" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.40.57 (2).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.40.57 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.40.58 (1).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.40.58 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.40.58.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.40.58.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.41.17.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.41.17.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.16 (1).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.16 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.16.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.16.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.17.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.17.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18 (1).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18 (2).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.18.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.20.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.20.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.22 (1).jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.22 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.22.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.22.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.23.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.23.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.24.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.24.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Indoor/WhatsApp Image 2026-03-19 at 10.47.25.jpeg" data-alt="Indoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Indoor/WhatsApp Image 2026-03-19 at 10.47.25.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                  </div>
+                </div>
+                <button type="button" class="gallery-next group absolute right-0 top-1/2 z-20 flex h-11 w-11 translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Next slide">
+                  <svg class="h-5 w-5 translate-x-[1px] transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 border-t border-cream-100 pt-6">
+                <div class="gallery-dots flex items-center justify-center gap-2.5" role="tablist" aria-label="Photo sets for this category"></div>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-500">Set</span>
+                    <p class="font-display text-2xl tabular-nums text-forest-900">
+                      <span class="gallery-current">1</span><span class="mx-1.5 text-base font-normal text-forest-400">/</span><span class="gallery-total text-lg text-forest-600">17</span>
+                    </p>
+                    <button type="button" class="gallery-open inline-flex items-center gap-2 rounded-full border border-forest-900/15 bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800" aria-label="Open first photo of this category in full screen" title="Full screen">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M9 3H5a2 2 0 0 0-2 2v4m6 12H5a2 2 0 0 1-2-2v-4m16-6V5a2 2 0 0 0-2-2h-4m6 16v-4a2 2 0 0 1-2-2h-4" stroke-linecap="round" />
+                      </svg>
+                      Full view
+                    </button>
+                  </div>
+                  <div class="relative h-1.5 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-cream-300/90 sm:max-w-xl">
+                    <div class="gallery-progress-fill h-full w-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-amber-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lawn, garden & outdoor dining -->
+        <div id="gallery-lawn" class="amenity-gallery section-reveal" role="region" aria-roledescription="carousel" aria-label="Lawn and outdoor dining photo gallery" tabindex="0">
+          <div class="mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 sm:px-6 lg:px-10">
+            <h3 class="reveal-item mb-6 text-left font-display text-2xl font-semibold text-forest-900 md:text-3xl">Lawn, garden &amp; outdoor dining</h3>
+            <div class="reveal-item overflow-visible rounded-3xl border border-cream-200/90 bg-white p-5 shadow-[0_28px_64px_-32px_rgba(15,26,18,0.14)] ring-1 ring-cream-100/80 md:p-8">
+              <div class="gallery-slider-wrap relative min-w-0 rounded-2xl bg-cream-50/50 px-1 pb-1 pt-1 md:px-2">
+                <button type="button" class="gallery-prev group absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Previous slide">
+                  <svg class="h-5 w-5 translate-x-[-1px] transition group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="gallery-carousel-clip relative overflow-hidden rounded-xl">
+                  <div class="gallery-track">
+                    <article class="gallery-slide is-active" aria-hidden="false">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.46.58.jpeg" data-alt="Lawn and garden at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.46.58.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" fetchpriority="low" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.00.jpeg" data-alt="Outdoor space at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.00.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.01.jpeg" data-alt="Garden at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.01.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.02.jpeg" data-alt="Lawn and outdoor area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.02.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.04.jpeg" data-alt="Outdoor dining at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.04.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.08.jpeg" data-alt="BBQ and outdoor seating at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.08.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.10.jpeg" data-alt="Outdoor seating at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.10.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.12.jpeg" data-alt="Lawn and events at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="Outdoor/WhatsApp Image 2026-03-19 at 10.47.12.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                  </div>
+                </div>
+                <button type="button" class="gallery-next group absolute right-0 top-1/2 z-20 flex h-11 w-11 translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Next slide">
+                  <svg class="h-5 w-5 translate-x-[1px] transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 border-t border-cream-100 pt-6">
+                <div class="gallery-dots flex items-center justify-center gap-2.5" role="tablist" aria-label="Photo sets for this category"></div>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-500">Set</span>
+                    <p class="font-display text-2xl tabular-nums text-forest-900">
+                      <span class="gallery-current">1</span><span class="mx-1.5 text-base font-normal text-forest-400">/</span>                      <span class="gallery-total text-lg text-forest-600">8</span>
+                    </p>
+                    <button type="button" class="gallery-open inline-flex items-center gap-2 rounded-full border border-forest-900/15 bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800" aria-label="Open first photo of this category in full screen" title="Full screen">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M9 3H5a2 2 0 0 0-2 2v4m6 12H5a2 2 0 0 1-2-2v-4m16-6V5a2 2 0 0 0-2-2h-4m6 16v-4a2 2 0 0 1-2-2h-4" stroke-linecap="round" />
+                      </svg>
+                      Full view
+                    </button>
+                  </div>
+                  <div class="relative h-1.5 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-cream-300/90 sm:max-w-xl">
+                    <div class="gallery-progress-fill h-full w-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-amber-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- And Alot more -->
+        <div id="gallery-more" class="amenity-gallery section-reveal" role="region" aria-roledescription="carousel" aria-label="And Alot more photo gallery" tabindex="0">
+          <div class="mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 sm:px-6 lg:px-10">
+            <h3 class="reveal-item mb-6 text-left font-display text-2xl font-semibold text-forest-900 md:text-3xl">And Alot more</h3>
+            <div class="reveal-item overflow-visible rounded-3xl border border-cream-200/90 bg-white p-5 shadow-[0_28px_64px_-32px_rgba(15,26,18,0.14)] ring-1 ring-cream-100/80 md:p-8">
+              <div class="gallery-slider-wrap relative min-w-0 rounded-2xl bg-cream-50/50 px-1 pb-1 pt-1 md:px-2">
+                <button type="button" class="gallery-prev group absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Previous slide">
+                  <svg class="h-5 w-5 translate-x-[-1px] transition group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="gallery-carousel-clip relative overflow-hidden rounded-xl">
+                  <div class="gallery-track">
+                    <article class="gallery-slide is-active" aria-hidden="false">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.15.56.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.15.56.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" fetchpriority="low" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.03 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.03 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.03 (2).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.03 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.03.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.03.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (2).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (2).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (3).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.05 (3).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.16.05.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.16.05.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.18.10 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.18.10 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.18.10.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.18.10.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.18.12 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.18.12 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 09.18.12.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 09.18.12.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.35.47.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.35.47.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.35.55.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.35.55.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.46.52.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.46.52.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.47.01 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.47.01 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.47.02 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.47.02 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.47.03.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.47.03.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.47.04 (1).jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.47.04 (1).jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <button type="button" class="gallery-thumb group relative w-full overflow-hidden text-left" data-src="playarea/WhatsApp Image 2026-03-19 at 10.47.07.jpeg" data-alt="Play area at Shining Stars Farmhouse">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-100"><img src="playarea/WhatsApp Image 2026-03-19 at 10.47.07.jpeg" alt="" class="h-full w-full object-cover" decoding="async" loading="lazy" /></div>
+                      </button>
+                    </article>
+                  </div>
+                </div>
+                <button type="button" class="gallery-next group absolute right-0 top-1/2 z-20 flex h-11 w-11 translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Next slide">
+                  <svg class="h-5 w-5 translate-x-[1px] transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 border-t border-cream-100 pt-6">
+                <div class="gallery-dots flex items-center justify-center gap-2.5" role="tablist" aria-label="Photo sets for this category"></div>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-500">Set</span>
+                    <p class="font-display text-2xl tabular-nums text-forest-900">
+                      <span class="gallery-current">1</span><span class="mx-1.5 text-base font-normal text-forest-400">/</span><span class="gallery-total text-lg text-forest-600">20</span>
+                    </p>
+                    <button type="button" class="gallery-open inline-flex items-center gap-2 rounded-full border border-forest-900/15 bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800" aria-label="Open first photo of this category in full screen" title="Full screen">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M9 3H5a2 2 0 0 0-2 2v4m6 12H5a2 2 0 0 1-2-2v-4m16-6V5a2 2 0 0 0-2-2h-4m6 16v-4a2 2 0 0 1-2-2h-4" stroke-linecap="round" />
+                      </svg>
+                      Full view
+                    </button>
+                  </div>
+                  <div class="relative h-1.5 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-cream-300/90 sm:max-w-xl">
+                    <div class="gallery-progress-fill h-full w-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-amber-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video reels -->
+        <div id="gallery-reels" class="amenity-gallery reels-gallery section-reveal" role="region" aria-roledescription="carousel" aria-label="Video reels gallery" tabindex="0">
+          <div class="mx-auto max-w-[min(82rem,calc(100%-1.5rem))] px-4 sm:px-6 lg:px-10">
+            <h3 class="reveal-item mb-6 text-left font-display text-2xl font-semibold text-forest-900 md:text-3xl">Video reels</h3>
+            <div class="reveal-item overflow-visible rounded-3xl border border-cream-200/90 bg-white p-5 shadow-[0_28px_64px_-32px_rgba(15,26,18,0.14)] ring-1 ring-cream-100/80 md:p-8">
+              <div class="gallery-slider-wrap relative min-w-0 rounded-2xl bg-cream-50/50 px-1 pb-1 pt-1 md:px-2">
+                <button type="button" class="gallery-prev group absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Previous reel">
+                  <svg class="h-5 w-5 translate-x-[-1px] transition group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <div class="gallery-carousel-clip relative overflow-hidden rounded-xl">
+                  <div class="gallery-track">
+                    <article class="gallery-slide is-active" aria-hidden="false">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 09.18.21.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 09.18.25.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 09.19.43 (1).mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 09.19.43.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 10.41.42.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 10.43.42 (1).mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 10.43.42.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 10.44.24.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                    <article class="gallery-slide" aria-hidden="true">
+                      <div class="reels-video-shell overflow-hidden rounded-xl border border-forest-900/15 bg-black shadow-md">
+                        <video src="reels/WhatsApp Video 2026-03-19 at 15.14.14.mp4" controls playsinline preload="metadata" title="Shining Stars Farmhouse reel"></video>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+                <button type="button" class="gallery-next group absolute right-0 top-1/2 z-20 flex h-11 w-11 translate-x-[50%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-forest-900/15 bg-white text-forest-900 shadow-[0_4px_14px_rgba(15,26,18,0.18)] ring-2 ring-white/90 transition hover:border-gold-500/50 hover:bg-cream-50 md:h-12 md:w-12" aria-label="Next reel">
+                  <svg class="h-5 w-5 translate-x-[1px] transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </div>
+              <div class="mt-6 flex flex-col gap-4 border-t border-cream-100 pt-6">
+                <div class="gallery-dots flex items-center justify-center gap-2.5" role="tablist" aria-label="Reels in this gallery"></div>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-forest-500">Reel</span>
+                    <p class="font-display text-2xl tabular-nums text-forest-900">
+                      <span class="gallery-current">1</span><span class="mx-1.5 text-base font-normal text-forest-400">/</span><span class="gallery-total text-lg text-forest-600">9</span>
+                    </p>
+                  </div>
+                  <div class="relative h-1.5 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-cream-300/90 sm:max-w-xl">
+                    <div class="gallery-progress-fill h-full w-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-amber-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. Experience -->
+    <section id="experience" class="px-4 py-16 md:px-6 md:py-20">
+      <div class="mx-auto max-w-6xl section-reveal">
+        <div class="text-center">
+          <h2 class="reveal-item font-display text-3xl font-semibold text-forest-900 md:text-4xl">Craft your perfect day — or night</h2>
+          <p class="reveal-item mx-auto mt-3 max-w-2xl text-forest-900/75">From quiet family time to high-energy pool parties, Shining Stars is built for memories. Tell us your occasion — we’ll help you plan the rest.</p>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:gap-8">
+          <article class="reveal-item card-lift group flex flex-col rounded-3xl border border-cream-200/80 bg-gradient-to-b from-white to-cream-50/40 p-6 shadow-[0_24px_48px_-20px_rgba(15,26,18,0.1)] ring-1 ring-cream-200/90 md:p-8">
+            <div class="flex items-start gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 text-gold-700 ring-1 ring-gold-500/25" aria-hidden="true">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Family Getaways</h3>
+                <p class="mt-2 text-forest-900/75">Enjoy quality time with your loved ones in a peaceful, private, and fully secure environment away from the city noise.</p>
+              </div>
+            </div>
+            <button type="button" class="open-booking-trigger mt-6 inline-flex self-start rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-6 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:from-forest-800 hover:to-forest-900">Book now</button>
+          </article>
+          <article class="reveal-item card-lift group flex flex-col rounded-3xl border border-cream-200/80 bg-gradient-to-b from-white to-cream-50/40 p-6 shadow-[0_24px_48px_-20px_rgba(15,26,18,0.1)] ring-1 ring-cream-200/90 md:p-8">
+            <div class="flex items-start gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 text-gold-700 ring-1 ring-gold-500/25" aria-hidden="true">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Birthday &amp; Pool Parties</h3>
+                <p class="mt-2 text-forest-900/75">Host unforgettable celebrations with poolside fun, music, lighting, and BBQ nights.</p>
+              </div>
+            </div>
+            <button type="button" class="open-booking-trigger mt-6 inline-flex self-start rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-6 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:from-forest-800 hover:to-forest-900">Book now</button>
+          </article>
+          <article class="reveal-item card-lift group flex flex-col rounded-3xl border border-cream-200/80 bg-gradient-to-b from-white to-cream-50/40 p-6 shadow-[0_24px_48px_-20px_rgba(15,26,18,0.1)] ring-1 ring-cream-200/90 md:p-8">
+            <div class="flex items-start gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 text-gold-700 ring-1 ring-gold-500/25" aria-hidden="true">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Corporate Events</h3>
+                <p class="mt-2 text-forest-900/75">Ideal for team outings, corporate gatherings, and small retreats in a relaxing environment.</p>
+              </div>
+            </div>
+            <button type="button" class="open-booking-trigger mt-6 inline-flex self-start rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-6 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:from-forest-800 hover:to-forest-900">Book now</button>
+          </article>
+          <article class="reveal-item card-lift group flex flex-col rounded-3xl border border-cream-200/80 bg-gradient-to-b from-white to-cream-50/40 p-6 shadow-[0_24px_48px_-20px_rgba(15,26,18,0.1)] ring-1 ring-cream-200/90 md:p-8">
+            <div class="flex items-start gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-500/15 to-gold-600/5 text-gold-700 ring-1 ring-gold-500/25" aria-hidden="true">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Night Stays</h3>
+                <p class="mt-2 text-forest-900/75">Experience a calm and luxurious overnight stay with beautiful lighting and complete comfort.</p>
+              </div>
+            </div>
+            <button type="button" class="open-booking-trigger mt-6 inline-flex self-start rounded-full bg-gradient-to-r from-forest-900 to-forest-800 px-6 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:from-forest-800 hover:to-forest-900">Book now</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Amenities — detailed -->
+    <section id="amenities" class="relative overflow-hidden bg-forest-900 px-4 py-16 text-cream-50 md:px-6 md:py-24">
+      <div class="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" style="background-image: radial-gradient(circle at 20% 30%, rgba(201,169,98,0.4) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(52,211,153,0.25) 0%, transparent 40%)"></div>
+      <div class="relative mx-auto max-w-6xl section-reveal">
+        <div class="reveal-item mx-auto max-w-3xl text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.35em] text-gold-500/90">On the property</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold md:text-4xl">Amenities designed for comfort</h2>
+          <div class="mx-auto mt-4 h-px w-16 rounded-full bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" aria-hidden="true"></div>
+          <p class="mt-5 text-base leading-relaxed text-cream-100/85">
+            Pool, indoor spaces, lawn, games, and full utilities — everything in one private estate so your group can stay put and enjoy the day (or night).
+          </p>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:gap-7">
+          <div class="amenities-card reveal-item flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.11] via-white/[0.04] to-transparent p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)] md:p-7">
+            <div class="flex gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/12 text-gold-300 ring-1 ring-gold-500/20" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 8c2-1 4-1 8 0M8 16c2 1 4 1 8 0" /><ellipse cx="12" cy="12" rx="9" ry="5" /></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-semibold text-gold-200 md:text-xl">Swimming &amp; pools</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-cream-100/72">Main pool for laps and lounging, plus a shallow area for children.</p>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-cream-100/90">
+              <li class="flex gap-2.5 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Private swimming pool</span> — deep water for adults, poolside space for seating and events.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Kids’ pool section</span> — shallower water so families can enjoy together safely.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="amenities-card reveal-item flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.11] via-white/[0.04] to-transparent p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)] md:p-7">
+            <div class="flex gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/12 text-gold-300 ring-1 ring-gold-500/20" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-semibold text-gold-200 md:text-xl">Indoor area</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-cream-100/72">Climate-controlled rooms, lounge space, and a kitchen ready for real cooking.</p>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-cream-100/90">
+              <li class="flex gap-2.5 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Fully air-conditioned rooms</span> — comfortable sleeping and gathering spaces.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Luxury bedrooms</span> — restful décor and space for families or groups.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Living lounge &amp; luxury interiors</span> — open areas to relax between pool and lawn time.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Fully equipped kitchen</span> — prepare meals and snacks on your schedule.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Backup electricity</span> — generator support so comfort isn’t interrupted.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="amenities-card reveal-item flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.11] via-white/[0.04] to-transparent p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)] md:p-7">
+            <div class="flex gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/12 text-gold-300 ring-1 ring-gold-500/20" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 14v2M4.93 4.93l1.41 1.41m11.31 11.31 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.31-11.31L19.07 4.93" /></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-semibold text-gold-200 md:text-xl">Lawn, garden &amp; outdoor dining</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-cream-100/72">Green space for décor, games, and meals under the sky — with plenty of places to sit.</p>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-cream-100/90">
+              <li class="flex gap-2.5 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Large green lawn &amp; garden</span> — room for décor, kids, and event setups.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">BBQ &amp; outdoor dining</span> — grill, serve, and eat outdoors.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Outdoor seating</span> — multiple spots for guests to spread out.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Swing chairs</span> — relaxed seating around the property.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Family sitting areas</span> — informal spaces for conversation and downtime.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="amenities-card reveal-item flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.11] via-white/[0.04] to-transparent p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)] md:p-7">
+            <div class="flex gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/12 text-gold-300 ring-1 ring-gold-500/20" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8H4.2L9.8 11l-1.9 5.8 5.9-4.3 5.9 4.3L18.2 11l5.6-2.2h-5.9z" /></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-lg font-semibold text-gold-200 md:text-xl">And Alot more</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-cream-100/72">Sports, games, play areas, and extras — every age has something to do.</p>
+              </div>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-cream-100/90">
+              <li class="flex gap-2.5 border-t border-white/5 pt-3 first:border-t-0 first:pt-0">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Indoor &amp; outdoor games</span> — mix of activities for rain or shine.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Cricket &amp; football areas</span> — open ground for matches and practice.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Kids’ play area</span> — slides, swings, and space to run.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500/90" aria-hidden="true"></span>
+                <span><span class="font-medium text-cream-50">Mini zoo</span> — a unique touch for children and animal lovers.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/88 p-4" role="dialog" aria-modal="true" aria-label="Image gallery">
+      <button type="button" id="lightbox-close" class="absolute right-4 top-4 z-[110] rounded-full border border-white/15 bg-black/50 p-2.5 text-xl text-white transition hover:bg-black/70" aria-label="Close">&times;</button>
+      <button type="button" id="lightbox-prev" class="absolute left-2 z-[110] rounded-full border border-white/15 bg-black/50 p-3 text-white transition hover:bg-black/70 md:left-6" aria-label="Previous image">‹</button>
+      <button type="button" id="lightbox-next" class="absolute right-2 z-[110] rounded-full border border-white/15 bg-black/50 p-3 text-white transition hover:bg-black/70 md:right-6" aria-label="Next image">›</button>
+      <figure id="lightbox-figure" class="max-h-[85vh] max-w-5xl">
+        <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-lg object-contain shadow-2xl" />
+        <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-white/80"></figcaption>
+      </figure>
+    </div>
+
+    <!-- 6. Availability (replaces pricing) -->
+    <section id="availability" class="bg-gradient-to-b from-cream-100 via-cream-50 to-cream-100 px-4 py-16 md:px-6 md:py-20">
+      <div class="section-reveal mx-auto max-w-3xl rounded-[2rem] border border-cream-200/90 bg-white px-6 py-12 text-center shadow-[0_28px_64px_-32px_rgba(15,26,18,0.15)] md:px-12">
+        <h2 class="reveal-item font-display text-3xl font-semibold text-forest-900 md:text-4xl">Book your stay</h2>
+        <p class="reveal-item mt-4 text-lg text-forest-900/80">
+          Tell us your event and preferred dates — submit the form and we’ll open WhatsApp with your details so we can confirm availability and next steps.
+        </p>
+        <div class="reveal-item mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
+          <button type="button" class="open-booking-trigger btn-shine inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-500 to-gold-600 px-8 py-3.5 text-sm font-semibold text-forest-900 shadow-lg">Book now</button>
+          <a href="tel:+923070777389" class="inline-flex items-center justify-center rounded-full border-2 border-forest-900/90 bg-white px-8 py-3.5 text-sm font-semibold text-forest-900 transition hover:bg-forest-900 hover:text-cream-50">Call now</a>
+        </div>
+        <p class="reveal-item mt-8 text-sm font-medium text-gold-600">Weekend slots fill quickly — secure your booking in advance</p>
+      </div>
+    </section>
+
+    <!-- Modal: Tailwind `hidden` + JS toggles `flex` (HTML hidden attribute + flex class conflict in Tailwind) -->
+    <div id="booking-modal" class="fixed inset-0 z-[90] hidden items-end justify-center bg-black/60 p-4 sm:items-center" aria-hidden="true">
+      <div class="modal-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-cream-200/80 bg-white p-6 shadow-2xl" role="dialog" aria-labelledby="booking-title" aria-modal="true">
+        <div class="flex items-start justify-between gap-4">
+          <h2 id="booking-title" class="font-display text-2xl font-semibold text-forest-900">Book now</h2>
+          <button type="button" id="close-booking-modal" class="rounded-full p-1 text-forest-900/60 hover:bg-cream-100 hover:text-forest-900" aria-label="Close">&times;</button>
+        </div>
+        <p class="mt-2 text-sm text-forest-900/70">Fill in your details below — submit opens WhatsApp with everything filled in so you can send it to us in one tap.</p>
+        <form id="booking-form" class="mt-6 space-y-4" action="#" method="post">
+          <div>
+            <label for="name" class="block text-sm font-medium text-forest-900">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" class="mt-1 w-full rounded-xl border border-cream-200 px-4 py-2.5 text-forest-900 outline-none ring-forest-900 focus:ring-2" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-forest-900">Phone (WhatsApp)</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" class="mt-1 w-full rounded-xl border border-cream-200 px-4 py-2.5 text-forest-900 outline-none ring-forest-900 focus:ring-2" placeholder="0307 0777389" />
+          </div>
+          <div>
+            <label for="event-type" class="block text-sm font-medium text-forest-900">Event type</label>
+            <select id="event-type" name="event-type" class="mt-1 w-full rounded-xl border border-cream-200 px-4 py-2.5 text-forest-900 outline-none ring-forest-900 focus:ring-2">
+              <option>Family getaway</option>
+              <option>Birthday / pool party</option>
+              <option>Corporate event</option>
+              <option>Night stay</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <fieldset class="min-w-0 space-y-2 border-0 p-0">
+            <legend class="text-sm font-medium text-forest-900">Booking slot</legend>
+            <p class="text-xs text-forest-900/65">Choose how long you need the farmhouse.</p>
+            <div class="mt-2 space-y-2">
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-cream-200 bg-white p-3.5 transition hover:border-forest-900/20 hover:bg-cream-50/80 has-[:checked]:border-forest-900/35 has-[:checked]:bg-cream-50">
+                <input type="radio" name="booking-slot" value="day" required class="mt-1 h-4 w-4 shrink-0 border-cream-300 text-forest-900 focus:ring-forest-900" />
+                <span class="text-sm leading-snug text-forest-900"><span class="font-semibold">Day</span> <span class="text-forest-800/80">(8 AM to 7 PM)</span></span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-cream-200 bg-white p-3.5 transition hover:border-forest-900/20 hover:bg-cream-50/80 has-[:checked]:border-forest-900/35 has-[:checked]:bg-cream-50">
+                <input type="radio" name="booking-slot" value="night" class="mt-1 h-4 w-4 shrink-0 border-cream-300 text-forest-900 focus:ring-forest-900" />
+                <span class="text-sm leading-snug text-forest-900"><span class="font-semibold">Night</span> <span class="text-forest-800/80">(8 PM to 7 AM)</span></span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-cream-200 bg-white p-3.5 transition hover:border-forest-900/20 hover:bg-cream-50/80 has-[:checked]:border-forest-900/35 has-[:checked]:bg-cream-50">
+                <input type="radio" name="booking-slot" value="24h" class="mt-1 h-4 w-4 shrink-0 border-cream-300 text-forest-900 focus:ring-forest-900" />
+                <span class="text-sm leading-snug text-forest-900"><span class="font-semibold">24 Hours</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="date" class="block text-sm font-medium text-forest-900">Preferred date</label>
+            <input id="date" name="date" type="date" required class="mt-1 w-full rounded-xl border border-cream-200 px-4 py-2.5 text-forest-900 outline-none ring-forest-900 focus:ring-2 [color-scheme:light]" />
+            <p class="mt-1.5 text-xs text-forest-900/60">Use the calendar to pick your date.</p>
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-forest-900">Message (optional)</label>
+            <textarea id="message" name="message" rows="3" class="mt-1 w-full rounded-xl border border-cream-200 px-4 py-2.5 text-forest-900 outline-none ring-forest-900 focus:ring-2" placeholder="Guests, timing, special requests…"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-gold-500 py-3.5 text-sm font-semibold text-forest-900 transition hover:bg-gold-400">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 7. Why choose — single panel, balanced rows -->
+    <section id="why-us" class="relative overflow-hidden bg-cream-100/60 px-4 py-12 md:px-6 md:py-16">
+      <div class="mx-auto max-w-3xl section-reveal">
+        <div class="text-center">
+          <p class="reveal-item text-xs font-semibold uppercase tracking-[0.35em] text-gold-600">Why us</p>
+          <h2 class="reveal-item font-display mt-2 text-3xl font-semibold leading-tight text-forest-900 md:text-[2.15rem]">Why choose Shining Stars Farmhouse</h2>
+          <p class="reveal-item mx-auto mt-3 max-w-lg text-sm leading-relaxed text-forest-900/70">Private estate. Full amenities. One group at a time — built for real celebrations, not shared resorts.</p>
+        </div>
+        <div class="mt-8 overflow-hidden rounded-2xl border border-cream-200/95 bg-white shadow-[0_22px_48px_-28px_rgba(15,26,18,0.18)] ring-1 ring-black/[0.03]">
+          <ul class="divide-y divide-cream-200/90" role="list">
+            <li class="reveal-item flex gap-4 p-5 transition-colors hover:bg-cream-50/80 md:gap-5 md:p-6">
+              <div class="flex shrink-0 flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-3">
+                <span class="font-display text-xl font-semibold tabular-nums text-gold-600/90 md:text-2xl">01</span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-900 text-gold-400 shadow-inner ring-2 ring-gold-500/20" aria-hidden="true">
+                  <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 pt-0.5">
+                <h3 class="font-display text-lg font-semibold text-forest-900">Fully private estate</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-forest-900/72">The whole property is yours — no shared pool, lawn, or common areas with other guests.</p>
+              </div>
+            </li>
+            <li class="reveal-item flex gap-4 p-5 transition-colors hover:bg-cream-50/80 md:gap-5 md:p-6">
+              <div class="flex shrink-0 flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-3">
+                <span class="font-display text-xl font-semibold tabular-nums text-gold-600/90 md:text-2xl">02</span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-900 text-gold-400 shadow-inner ring-2 ring-gold-500/20" aria-hidden="true">
+                  <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 pt-0.5">
+                <h3 class="font-display text-lg font-semibold text-forest-900">Clean &amp; cared for</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-forest-900/72">Pool, rooms, and outdoor spaces are kept guest-ready — hygiene and upkeep matter here.</p>
+              </div>
+            </li>
+            <li class="reveal-item flex gap-4 p-5 transition-colors hover:bg-cream-50/80 md:gap-5 md:p-6">
+              <div class="flex shrink-0 flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-3">
+                <span class="font-display text-xl font-semibold tabular-nums text-gold-600/90 md:text-2xl">03</span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-900 text-gold-400 shadow-inner ring-2 ring-gold-500/20" aria-hidden="true">
+                  <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 pt-0.5">
+                <h3 class="font-display text-lg font-semibold text-forest-900">Easy to reach</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-forest-900/72">Straightforward Karachi-area access — simple for guests, caterers, and vendors to arrive.</p>
+              </div>
+            </li>
+            <li class="reveal-item flex gap-4 p-5 transition-colors hover:bg-cream-50/80 md:gap-5 md:p-6">
+              <div class="flex shrink-0 flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-3">
+                <span class="font-display text-xl font-semibold tabular-nums text-gold-600/90 md:text-2xl">04</span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-900 text-gold-400 shadow-inner ring-2 ring-gold-500/20" aria-hidden="true">
+                  <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 pt-0.5">
+                <h3 class="font-display text-lg font-semibold text-forest-900">Any occasion</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-forest-900/72">Family stays, birthdays, pool parties, or small corporate days — the estate adapts to your plan.</p>
+              </div>
+            </li>
+            <li class="reveal-item flex gap-4 p-5 transition-colors hover:bg-cream-50/80 md:gap-5 md:p-6">
+              <div class="flex shrink-0 flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-3">
+                <span class="font-display text-xl font-semibold tabular-nums text-gold-600/90 md:text-2xl">05</span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold-500 to-gold-600 text-forest-900 shadow-md ring-2 ring-gold-400/40" aria-hidden="true">
+                  <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1 pt-0.5">
+                <h3 class="font-display text-lg font-semibold text-forest-900">Trusted by hosts &amp; guests</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-forest-900/72">Families and organizers book again for the service, security, and calm setting — confidence that lasts past one visit.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Reviews — Google (link to live listing) + guest highlights -->
+    <section id="reviews" class="bg-gradient-to-b from-forest-900/[0.04] to-transparent px-4 py-16 md:px-6 md:py-20">
+      <div class="mx-auto max-w-6xl section-reveal">
+        <div class="text-center">
+          <p class="reveal-item text-xs font-semibold uppercase tracking-[0.35em] text-gold-600">Reviews</p>
+          <h2 class="reveal-item font-display text-center text-3xl font-semibold text-forest-900 md:text-4xl">What our guests say</h2>
+          <p class="reveal-item mx-auto mt-3 max-w-2xl text-sm text-forest-900/70">
+            Full Google reviews and ratings stay on Google Maps — we link you straight to our listing.
+          </p>
+        </div>
+
+        <div
+          id="google-reviews"
+          class="reveal-item mt-10 overflow-hidden rounded-2xl border border-cream-200/90 bg-gradient-to-br from-white to-cream-50/80 shadow-[0_20px_48px_-28px_rgba(15,26,18,0.12)] ring-1 ring-cream-200/50"
+        >
+          <div class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8 lg:p-10">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-cream-200/80" aria-hidden="true">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.82-.07-1.64-.2-2.43H12v4.6h5.92c-.26 1.4-1.04 2.6-2.21 3.4v2.8h3.57c2.08-1.92 3.28-4.74 3.28-8.37z" />
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.8c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-forest-900/55">Google Maps</p>
+                  <p class="font-display text-xl font-semibold text-forest-900 md:text-2xl">Google reviews</p>
+                </div>
+              </div>
+              <p class="mt-4 max-w-xl text-sm leading-relaxed text-forest-900/75">
+                Google doesn’t allow embedding full review text on most websites without the Places API. Open our listing to read live reviews, overall rating, and photos from guests.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="https://www.google.com/maps/place/Shining+star+farm+house,+Ali+Muhammad+khaskheli+goth,+near+al+asr+farm+house,+Gadap+Town,+Karachi/data=!4m2!3m1!1s0x3eb34f41da4838d7:0xc2cad7c152ccef15"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-forest-900 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:bg-forest-800"
+                >
+                  View reviews on Google
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p class="mt-4 text-xs text-forest-900/50">
+                After your stay, you can leave a review from the same listing — open Google Maps, then choose <span class="font-medium text-forest-900/65">Write a review</span>.
+              </p>
+            </div>
+            <div class="relative w-full shrink-0 overflow-hidden rounded-xl border border-cream-200/80 shadow-inner md:w-[min(100%,380px)]">
+              <div class="relative aspect-[5/3] min-h-[180px] w-full md:aspect-[4/3] md:min-h-[220px]">
+                <iframe
+                  title="Shining Stars Farmhouse on Google Maps — tap for full listing and reviews"
+                  class="absolute inset-0 h-full w-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57912.08206222274!2d67.04332799999999!3d24.8807424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb34f41da4838d7%3A0xc2cad7c152ccef15!2sShining%20star%20farm%20house!5e0!3m2!1sen!2s!4v1!5m2!1sen!2s"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="reveal-item mt-14 text-center font-display text-xl font-semibold text-forest-900">Guest highlights</h3>
+        <p class="reveal-item mx-auto mt-2 max-w-lg text-center text-sm text-forest-900/65">Short quotes from visitors — see Google Maps above for all public reviews.</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <blockquote class="reveal-item card-lift rounded-2xl border border-cream-200/80 bg-white p-6 shadow-lg ring-1 ring-cream-200/60">
+            <p class="text-gold-500" aria-hidden="true">★★★★★</p>
+            <p class="mt-3 text-forest-900/85">“Absolutely amazing experience! The pool was clean and the environment was perfect for our family gathering.”</p>
+            <footer class="mt-4 text-sm font-medium text-forest-900/50">— Happy guest</footer>
+          </blockquote>
+          <blockquote class="reveal-item card-lift rounded-2xl border border-cream-200/80 bg-white p-6 shadow-lg ring-1 ring-cream-200/60">
+            <p class="text-gold-500" aria-hidden="true">★★★★★</p>
+            <p class="mt-3 text-forest-900/85">“Booked for a birthday party — everything was well managed and super clean. Highly recommended!”</p>
+            <footer class="mt-4 text-sm font-medium text-forest-900/50">— Happy guest</footer>
+          </blockquote>
+          <blockquote class="reveal-item card-lift rounded-2xl border border-cream-200/80 bg-white p-6 shadow-lg ring-1 ring-cream-200/60">
+            <p class="text-gold-500" aria-hidden="true">★★★★★</p>
+            <p class="mt-3 text-forest-900/85">“Great location, very private, and perfect for night events. Will book again!”</p>
+            <footer class="mt-4 text-sm font-medium text-forest-900/50">— Happy guest</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section id="faq" class="px-4 py-16 md:px-6 md:py-20">
+      <div class="mx-auto max-w-2xl section-reveal">
+        <h2 class="reveal-item font-display text-center text-3xl font-semibold text-forest-900 md:text-4xl">Frequently asked questions</h2>
+        <div class="mt-10 space-y-3">
+          <details class="faq-item reveal-item group rounded-xl border border-cream-200/90 bg-white p-4 shadow-sm open:border-gold-400/35 open:shadow-md open:ring-2 open:ring-gold-500/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest-900">
+              What is the booking process?
+              <span class="faq-icon text-gold-600 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-forest-900/75">Booking can be done via WhatsApp or call. Advance confirmation is required.</p>
+          </details>
+          <details class="faq-item reveal-item group rounded-xl border border-cream-200/90 bg-white p-4 shadow-sm open:border-gold-400/35 open:shadow-md open:ring-2 open:ring-gold-500/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest-900">
+              What is the maximum capacity?
+              <span class="faq-icon text-gold-600 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-forest-900/75">The farmhouse is suitable for small to medium-sized gatherings.</p>
+          </details>
+          <details class="faq-item reveal-item group rounded-xl border border-cream-200/90 bg-white p-4 shadow-sm open:border-gold-400/35 open:shadow-md open:ring-2 open:ring-gold-500/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest-900">
+              Is BBQ allowed?
+              <span class="faq-icon text-gold-600 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-forest-900/75">Yes, BBQ setup is available for use.</p>
+          </details>
+          <details class="faq-item reveal-item group rounded-xl border border-cream-200/90 bg-white p-4 shadow-sm open:border-gold-400/35 open:shadow-md open:ring-2 open:ring-gold-500/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest-900">
+              Is security provided?
+              <span class="faq-icon text-gold-600 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-forest-900/75">Yes, 24/7 security and caretaker are available.</p>
+          </details>
+          <details class="faq-item reveal-item group rounded-xl border border-cream-200/90 bg-white p-4 shadow-sm open:border-gold-400/35 open:shadow-md open:ring-2 open:ring-gold-500/25">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest-900">
+              What are the timings?
+              <span class="faq-icon text-gold-600 transition-transform">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-forest-900/75">Day, night, and full-day bookings are available.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location — Google Map -->
+    <section id="location" class="bg-gradient-to-b from-cream-50 to-cream-100/80 px-4 py-16 md:px-6 md:py-20">
+      <div class="mx-auto max-w-6xl section-reveal">
+        <div class="text-center">
+          <p class="reveal-item text-xs font-semibold uppercase tracking-[0.35em] text-gold-600">Find us</p>
+          <h2 class="reveal-item font-display mt-2 text-3xl font-semibold text-forest-900 md:text-4xl">Location</h2>
+          <p class="reveal-item mx-auto mt-3 max-w-2xl text-forest-900/75">
+            Shining Star Farm House, Ali Muhammad Khaskheli goth, near Al ASR Farm House, Gadap Town, Karachi, Pakistan
+          </p>
+        </div>
+        <div class="reveal-item mt-10 overflow-hidden rounded-3xl border border-cream-200/90 shadow-[0_28px_56px_-28px_rgba(15,26,18,0.14)] ring-1 ring-cream-200/50">
+          <div class="relative aspect-[16/10] min-h-[260px] w-full md:aspect-[21/9] md:min-h-[380px]">
+            <!-- Embed: Google place id + coords from listing (search q= alone can miss the pin) -->
+            <iframe
+              title="Shining Stars Farmhouse location on Google Maps"
+              class="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57912.08206222274!2d67.04332799999999!3d24.8807424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb34f41da4838d7%3A0xc2cad7c152ccef15!2sShining%20star%20farm%20house!5e0!3m2!1sen!2s!4v1!5m2!1sen!2s"
+            ></iframe>
+          </div>
+        </div>
+        <p class="reveal-item mt-6 text-center">
+          <a
+            href="https://www.google.com/maps/place/Shining+star+farm+house,+Ali+Muhammad+khaskheli+goth,+near+al+asr+farm+house,+Gadap+Town,+Karachi/data=!4m2!3m1!1s0x3eb34f41da4838d7:0xc2cad7c152ccef15"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 underline-offset-4 transition hover:text-gold-600 hover:underline"
+          >
+            Open in Google Maps
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. Final CTA -->
+    <section class="relative overflow-hidden bg-forest-900 px-4 py-16 text-center text-cream-50 md:px-6 md:py-20">
+      <div class="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" style="background: radial-gradient(ellipse 90% 60% at 50% 120%, rgba(201, 169, 98, 0.35), transparent 55%)"></div>
+      <div class="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-gold-500/10 blur-[100px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-3xl section-reveal">
+        <h2 class="reveal-item font-display text-3xl font-semibold md:text-4xl">Book Shining Stars Farmhouse Today</h2>
+        <p class="reveal-item mt-4 text-cream-100/85">Don’t miss your perfect event location — limited availability on weekends.</p>
+        <div class="reveal-item mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <button type="button" class="open-booking-trigger btn-shine inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold-500 to-gold-600 px-8 py-3.5 text-sm font-semibold text-forest-900 shadow-lg">Book now</button>
+          <a href="tel:+923070777389" class="inline-flex items-center justify-center rounded-full border border-white/35 px-8 py-3.5 text-sm font-semibold text-cream-50 transition hover:border-gold-400/40 hover:bg-white/10">Call now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="relative border-t border-cream-200/70 bg-gradient-to-b from-cream-100 to-cream-50 px-4 py-12 md:px-6">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent" aria-hidden="true"></div>
+    <div class="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:justify-between">
+      <div>
+        <p class="font-display text-xl font-semibold text-forest-900">Shining Stars Farmhouse</p>
+        <p class="mt-2 max-w-sm text-sm text-forest-900/70">Luxury private farmhouse experience in Karachi — pool, lawn, and full comfort for your next celebration.</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-forest-900">Contact</p>
+        <a href="tel:+923070777389" class="mt-2 block text-gold-600 hover:underline">+92 307 0777389</a>
+        <button type="button" class="open-booking-trigger mt-1 block cursor-pointer text-left text-sm text-forest-900/80 underline-offset-4 transition hover:text-gold-600 hover:underline">Book now</button>
+        <p class="mt-3 max-w-sm text-forest-900/70">
+          <a href="#location" class="transition hover:text-gold-600">Shining Star Farm House, Ali Muhammad Khaskheli goth, near Al ASR Farm House, Gadap Town, Karachi, Pakistan</a>
+        </p>
+      </div>
+      <div>
+        <p class="font-semibold text-forest-900">Follow</p>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+          <a
+            href="https://www.facebook.com/people/Shining-Stars-Farmhouse/61574591730022/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-forest-900/70 hover:text-gold-600"
+            aria-label="Shining Stars Farmhouse on Facebook"
+            >Facebook</a
+          >
+          <a
+            href="https://www.tiktok.com/@haya.shafi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-forest-900/70 hover:text-gold-600"
+            aria-label="Shining Stars Farmhouse on TikTok"
+            >TikTok</a
+          >
+          <a
+            href="https://wa.me/923070777389?text=Hi%2C%20I%27d%20like%20to%20check%20availability%20at%20Shining%20Stars%20Farmhouse."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-forest-900/70 hover:text-gold-600"
+            aria-label="Chat on WhatsApp with a pre-filled message"
+            >WhatsApp</a
+          >
+        </div>
+      </div>
+    </div>
+    <p class="mx-auto mt-10 max-w-6xl border-t border-cream-200 pt-8 text-center text-xs text-forest-900/50">&copy; <span id="year"></span> Shining Stars Farmhouse. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating WhatsApp — opens wa.me with prefilled message (not the booking form) -->
+  <a
+    href="https://wa.me/923070777389?text=Hi%2C%20I%27d%20like%20to%20check%20availability%20at%20Shining%20Stars%20Farmhouse."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed z-[85] inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_28px_rgba(37,211,102,0.42)] ring-2 ring-white/95 transition hover:scale-[1.06] hover:bg-[#20bd5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+    style="bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)); right: max(1.25rem, env(safe-area-inset-right, 0px));"
+    aria-label="WhatsApp Shining Stars Farmhouse — pre-filled availability message"
+  >
+    <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var headerEl = document.querySelector('.site-header');
+      var headerTicking = false;
+      if (headerEl) {
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (headerTicking) return;
+            headerTicking = true;
+            requestAnimationFrame(function () {
+              headerEl.classList.toggle('is-scrolled', window.scrollY > 48);
+              headerTicking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      var heroSlides = document.querySelectorAll('.hero-bg-slide');
+      var heroIdx = 0;
+      var heroTimer = null;
+      var heroDelay = 7000;
+      function heroGoTo(i) {
+        if (!heroSlides.length) return;
+        heroIdx = (i + heroSlides.length) % heroSlides.length;
+        var slidesWrap = document.getElementById('hero-bg-slides');
+        if (slidesWrap) {
+          slidesWrap.className = 'hero-bg-slides pointer-events-none hero-tx-' + heroIdx;
+        }
+        heroSlides.forEach(function (el, j) {
+          el.classList.toggle('is-active', j === heroIdx);
+        });
+      }
+      function heroNext() {
+        heroGoTo(heroIdx + 1);
+      }
+      function startHeroRotation() {
+        if (prefersReducedMotion || heroSlides.length < 2) return;
+        stopHeroRotation();
+        heroTimer = setInterval(heroNext, heroDelay);
+      }
+      function stopHeroRotation() {
+        if (heroTimer) clearInterval(heroTimer);
+        heroTimer = null;
+      }
+      startHeroRotation();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopHeroRotation();
+        else startHeroRotation();
+      });
+
+      document.querySelectorAll('.section-reveal').forEach(function (el) {
+        if (prefersReducedMotion) {
+          el.classList.add('is-visible');
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px 12% 0px', threshold: 0.01 }
+        );
+        io.observe(el);
+      });
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var closeBtn = document.getElementById('lightbox-close');
+      var prevBtn = document.getElementById('lightbox-prev');
+      var nextBtn = document.getElementById('lightbox-next');
+      var reducedMotion = prefersReducedMotion;
+      var lightboxItems = [];
+      var lightboxIndex = 0;
+      var lightboxSourceGallery = null;
+      var allGalleries = [];
+
+      function initAmenityGallery(root) {
+        var track = root.querySelector('.gallery-track');
+        if (!track) return { goTo: function () {}, startAutoplay: function () {}, stopAutoplay: function () {}, resumeIfVisible: function () {}, items: [] };
+
+        var originals = Array.from(track.querySelectorAll('.gallery-slide'));
+        var N = originals.length;
+        var thumbs = root.querySelectorAll('.gallery-thumb');
+        var slides = track.querySelectorAll('.gallery-slide');
+        var currentIdx = 0;
+        var perView = 3;
+        var looper = false;
+        var step = 0;
+        var slideW = 0;
+        var gapPx = 0;
+        var autoplayTimer = null;
+        var autoplayDelay = 5000;
+        var sliderWrap = root.querySelector('.gallery-slider-wrap');
+        var carouselClip = root.querySelector('.gallery-carousel-clip');
+        var galleryDotsEl = root.querySelector('.gallery-dots');
+        var progressFill = root.querySelector('.gallery-progress-fill');
+        var galleryCurrentEl = root.querySelector('.gallery-current');
+        var galleryTotalEl = root.querySelector('.gallery-total');
+        var galleryPrev = root.querySelector('.gallery-prev');
+        var galleryNext = root.querySelector('.gallery-next');
+        var galleryOpenBtn = root.querySelector('.gallery-open');
+        var touchStartX = null;
+        var items = [];
+        var inView = false;
+        var galleryDotBtns = [];
+        var wrapBusy = false;
+        var isReels = root.classList.contains('reels-gallery');
+
+        function reelsAutoplayAllowed() {
+          if (!isReels) return true;
+          return window.matchMedia('(min-width: 768px)').matches;
+        }
+
+        if (!isReels) {
+          thumbs.forEach(function (thumb) {
+            items.push({
+              src: thumb.getAttribute('data-src'),
+              alt: thumb.getAttribute('data-alt') || ''
+            });
+          });
+        }
+
+        function pauseReelVideos() {
+          if (!isReels) return;
+          root.querySelectorAll('video').forEach(function (v) {
+            v.pause();
+          });
+        }
+
+        originals.forEach(function (el, i) {
+          el.setAttribute('data-gallery-idx', String(i));
+        });
+
+        if (N > 1) {
+          for (var j = 0; j < N; j++) {
+            var clone = originals[j].cloneNode(true);
+            clone.classList.remove('is-active');
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+          }
+          slides = track.querySelectorAll('.gallery-slide');
+        }
+
+        if (galleryTotalEl) galleryTotalEl.textContent = String(N || 1);
+
+        function setTransition(enabled) {
+          if (!track) return;
+          track.style.transition = enabled ? '' : 'none';
+        }
+
+        function syncGalleryDots() {
+          if (!looper || !galleryDotBtns.length) return;
+          galleryDotBtns.forEach(function (btn, i) {
+            btn.classList.toggle('is-active', i === currentIdx);
+            btn.setAttribute('aria-selected', i === currentIdx ? 'true' : 'false');
+          });
+        }
+
+        function syncSlideAria() {
+          if (!carouselClip) return;
+          var offset = looper ? currentIdx * step : 0;
+          var viewW = carouselClip.clientWidth;
+          slides.forEach(function (s, i) {
+            var left = i * step;
+            var right = left + slideW;
+            var vis = right > offset + 0.5 && left < offset + viewW - 0.5;
+            s.setAttribute('aria-hidden', vis ? 'false' : 'true');
+            s.classList.toggle('is-active', looper && vis && i === currentIdx && i < N);
+          });
+        }
+
+        function rebuildDots() {
+          if (!galleryDotsEl || !N) return;
+          galleryDotsEl.innerHTML = '';
+          galleryDotBtns = [];
+          if (!looper) {
+            galleryDotsEl.style.display = 'none';
+            return;
+          }
+          galleryDotsEl.style.display = '';
+          for (var di = 0; di < N; di++) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'gallery-dot' + (di === 0 ? ' is-active' : '');
+            dot.setAttribute('data-index', String(di));
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', 'Show ' + (isReels ? 'reel ' : 'photo ') + (di + 1) + ' of ' + N);
+            dot.setAttribute('aria-selected', di === 0 ? 'true' : 'false');
+            (function (idx) {
+              dot.addEventListener('click', function () {
+                goTo(idx);
+                startAutoplay();
+              });
+            })(di);
+            galleryDotsEl.appendChild(dot);
+            galleryDotBtns.push(dot);
+          }
+        }
+
+        function updateNavVisibility() {
+          var hide = !looper || N <= 1;
+          if (galleryPrev) galleryPrev.classList.toggle('hidden', hide);
+          if (galleryNext) galleryNext.classList.toggle('hidden', hide);
+        }
+
+        function restartProgress() {
+          if (!progressFill || reducedMotion) return;
+          if (isReels && !window.matchMedia('(min-width: 768px)').matches) {
+            progressFill.classList.remove('gallery-progress-animate');
+            progressFill.style.transform = 'scaleX(0)';
+            return;
+          }
+          progressFill.style.transform = '';
+          progressFill.classList.remove('gallery-progress-animate');
+          void progressFill.offsetWidth;
+          progressFill.classList.add('gallery-progress-animate');
+        }
+
+        function layout() {
+          if (!carouselClip || !track || !N) return;
+          var cw = carouselClip.clientWidth;
+          if (cw < 16) return;
+          var g = getComputedStyle(track).gap;
+          gapPx = g && g !== 'normal' ? parseFloat(g) || 0 : 0;
+          if (!gapPx) gapPx = 12;
+          perView = window.matchMedia('(min-width: 768px)').matches ? 3 : 1;
+          perView = Math.min(perView, N);
+          looper = N > perView;
+          var numGaps = Math.max(0, perView - 1);
+          slideW = (cw - numGaps * gapPx) / perView;
+          step = slideW + gapPx;
+          slides.forEach(function (s) {
+            s.style.flex = '0 0 ' + slideW + 'px';
+          });
+          rebuildDots();
+          updateNavVisibility();
+          setTransition(false);
+          if (!looper) {
+            currentIdx = 0;
+            track.style.transform = 'translateX(0)';
+          } else {
+            track.style.transform = 'translateX(-' + currentIdx * step + 'px)';
+          }
+          setTransition(true);
+          if (galleryCurrentEl) galleryCurrentEl.textContent = String(looper ? currentIdx + 1 : 1);
+          syncGalleryDots();
+          syncSlideAria();
+          pauseReelVideos();
+          restartProgress();
+        }
+
+        function onNextWrapEnd(e) {
+          if (!track || e.propertyName !== 'transform') return;
+          track.removeEventListener('transitionend', onNextWrapEnd);
+          wrapBusy = false;
+          setTransition(false);
+          track.style.transform = 'translateX(0)';
+          currentIdx = 0;
+          requestAnimationFrame(function () {
+            setTransition(true);
+            if (galleryCurrentEl) galleryCurrentEl.textContent = '1';
+            syncGalleryDots();
+            syncSlideAria();
+            pauseReelVideos();
+            restartProgress();
+          });
+        }
+
+        function onPrevWrapEnd(e) {
+          if (!track || e.propertyName !== 'transform') return;
+          track.removeEventListener('transitionend', onPrevWrapEnd);
+          wrapBusy = false;
+          syncSlideAria();
+          syncGalleryDots();
+          if (galleryCurrentEl) galleryCurrentEl.textContent = String(currentIdx + 1);
+          pauseReelVideos();
+          restartProgress();
+        }
+
+        function goTo(idx) {
+          if (!track || !N) return;
+          currentIdx = ((idx % N) + N) % N;
+          if (!looper) {
+            currentIdx = 0;
+            setTransition(true);
+            track.style.transform = 'translateX(0)';
+            if (galleryCurrentEl) galleryCurrentEl.textContent = '1';
+            syncGalleryDots();
+            syncSlideAria();
+            pauseReelVideos();
+            restartProgress();
+            return;
+          }
+          setTransition(true);
+          track.style.transform = 'translateX(-' + currentIdx * step + 'px)';
+          if (galleryCurrentEl) galleryCurrentEl.textContent = String(currentIdx + 1);
+          syncGalleryDots();
+          syncSlideAria();
+          pauseReelVideos();
+          restartProgress();
+        }
+
+        function nextSlide() {
+          if (!looper || !track || wrapBusy) return;
+          if (reducedMotion) {
+            goTo((currentIdx + 1) % N);
+            return;
+          }
+          if (currentIdx === N - 1) {
+            wrapBusy = true;
+            track.addEventListener('transitionend', onNextWrapEnd);
+            track.style.transform = 'translateX(-' + N * step + 'px)';
+          } else {
+            goTo(currentIdx + 1);
+          }
+        }
+
+        function prevSlide() {
+          if (!looper || !track || wrapBusy) return;
+          if (reducedMotion) {
+            goTo((currentIdx - 1 + N) % N);
+            return;
+          }
+          if (currentIdx === 0) {
+            wrapBusy = true;
+            setTransition(false);
+            track.style.transform = 'translateX(-' + N * step + 'px)';
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                setTransition(true);
+                currentIdx = N - 1;
+                track.addEventListener('transitionend', onPrevWrapEnd);
+                track.style.transform = 'translateX(-' + (N - 1) * step + 'px)';
+              });
+            });
+          } else {
+            goTo(currentIdx - 1);
+          }
+        }
+
+        function startAutoplay() {
+          if (reducedMotion || !N || !inView || !looper || !reelsAutoplayAllowed()) return;
+          stopAutoplay();
+          autoplayTimer = setInterval(nextSlide, autoplayDelay);
+        }
+        function stopAutoplay() {
+          if (autoplayTimer) clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+
+        function resumeIfVisible() {
+          if (inView && !reducedMotion) startAutoplay();
+        }
+
+        var api = {
+          goTo: goTo,
+          startAutoplay: startAutoplay,
+          stopAutoplay: stopAutoplay,
+          resumeIfVisible: resumeIfVisible,
+          items: items
+        };
+
+        if (carouselClip && typeof ResizeObserver !== 'undefined') {
+          var ro = new ResizeObserver(function () {
+            layout();
+          });
+          ro.observe(carouselClip);
+        } else {
+          window.addEventListener('resize', layout);
+        }
+
+        layout();
+
+        if (galleryPrev) galleryPrev.addEventListener('click', function () { prevSlide(); startAutoplay(); });
+        if (galleryNext) galleryNext.addEventListener('click', function () { nextSlide(); startAutoplay(); });
+
+        if (sliderWrap) {
+          sliderWrap.addEventListener('mouseenter', stopAutoplay);
+          sliderWrap.addEventListener('mouseleave', resumeIfVisible);
+        }
+        var swipeTarget = carouselClip || sliderWrap;
+        if (swipeTarget) {
+          swipeTarget.addEventListener(
+            'touchstart',
+            function (e) {
+              touchStartX = e.changedTouches[0].screenX;
+            },
+            { passive: true }
+          );
+          swipeTarget.addEventListener(
+            'touchend',
+            function (e) {
+              if (touchStartX == null) return;
+              var dx = e.changedTouches[0].screenX - touchStartX;
+              touchStartX = null;
+              if (Math.abs(dx) < 56) return;
+              if (dx < 0) nextSlide();
+              else prevSlide();
+              startAutoplay();
+            },
+            { passive: true }
+          );
+        }
+
+        root.addEventListener('keydown', function (e) {
+          if (lightbox && lightbox.classList.contains('open')) return;
+          if (!looper) return;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevSlide();
+            startAutoplay();
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextSlide();
+            startAutoplay();
+          }
+        });
+
+        if (galleryOpenBtn) {
+          galleryOpenBtn.addEventListener('click', function () {
+            lightboxSourceGallery = api;
+            lightboxItems = items;
+            lightboxIndex = looper ? currentIdx : 0;
+            stopAutoplay();
+            openLightbox();
+          });
+        }
+
+        track.addEventListener('click', function (e) {
+          var btn = e.target.closest('.gallery-thumb');
+          if (!btn || !track.contains(btn)) return;
+          var slide = btn.closest('.gallery-slide');
+          var gi = slide && slide.getAttribute('data-gallery-idx');
+          if (gi == null) return;
+          var idx = parseInt(gi, 10);
+          if (isNaN(idx)) return;
+          lightboxSourceGallery = api;
+          lightboxItems = items;
+          lightboxIndex = idx;
+          stopAutoplay();
+          openLightbox();
+        });
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              inView = entry.isIntersecting;
+              if (inView) startAutoplay();
+              else stopAutoplay();
+            });
+          },
+          { rootMargin: '0px', threshold: 0.22 }
+        );
+        io.observe(root);
+
+        if (isReels) {
+          var reelsMql = window.matchMedia('(min-width: 768px)');
+          function onReelsViewportChange() {
+            if (!inView || !looper) return;
+            stopAutoplay();
+            startAutoplay();
+          }
+          if (reelsMql.addEventListener) reelsMql.addEventListener('change', onReelsViewportChange);
+          else if (reelsMql.addListener) reelsMql.addListener(onReelsViewportChange);
+        }
+
+        goTo(0);
+
+        return api;
+      }
+
+      document.querySelectorAll('.amenity-gallery').forEach(function (el) {
+        allGalleries.push(initAmenityGallery(el));
+      });
+
+      function stopAllGalleryAutoplay() {
+        allGalleries.forEach(function (g) {
+          g.stopAutoplay();
+        });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopAllGalleryAutoplay();
+        } else if (!lightbox || !lightbox.classList.contains('open')) {
+          allGalleries.forEach(function (g) {
+            g.resumeIfVisible();
+          });
+        }
+      });
+
+      function openLightbox() {
+        stopAllGalleryAutoplay();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        updateImage();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lightboxSourceGallery) {
+          lightboxSourceGallery.goTo(lightboxIndex);
+          lightboxSourceGallery.resumeIfVisible();
+        }
+        lightboxSourceGallery = null;
+      }
+
+      function updateImage() {
+        var item = lightboxItems[lightboxIndex];
+        if (!item) return;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.alt;
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      prevBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+        updateImage();
+      });
+      nextBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+        updateImage();
+      });
+      var modal = document.getElementById('booking-modal');
+      var closeModal = document.getElementById('close-booking-modal');
+      var form = document.getElementById('booking-form');
+
+      function showModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var dateEl = document.getElementById('date');
+        if (dateEl) dateEl.min = new Date().toISOString().split('T')[0];
+      }
+      function hideModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (lightbox && lightbox.classList.contains('open')) {
+            closeLightbox();
+            return;
+          }
+          if (modal && !modal.classList.contains('hidden')) {
+            hideModal();
+          }
+          return;
+        }
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') {
+          lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+          updateImage();
+        }
+        if (e.key === 'ArrowRight') {
+          lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+          updateImage();
+        }
+      });
+
+      document.querySelectorAll('.open-booking-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          showModal();
+        });
+      });
+      closeModal.addEventListener('click', hideModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) hideModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('name').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+        var eventType = document.getElementById('event-type').value;
+        var dateRaw = document.getElementById('date').value.trim();
+        var message = document.getElementById('message').value.trim();
+        var slotInput = form.querySelector('input[name="booking-slot"]:checked');
+        var slotKey = slotInput ? slotInput.value : '';
+        var slotLabel =
+          slotKey === 'day'
+            ? 'Day (8 AM to 7 PM)'
+            : slotKey === 'night'
+              ? 'Night (8 PM to 7 AM)'
+              : slotKey === '24h'
+                ? '24 Hours'
+                : '';
+        var dateDisplay = dateRaw;
+        if (dateRaw) {
+          var parsed = new Date(dateRaw + 'T12:00:00');
+          if (!isNaN(parsed.getTime())) {
+            dateDisplay = parsed.toLocaleDateString(undefined, {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            });
+          }
+        }
+        var text = encodeURIComponent(
+          'Booking request — Shining Stars Farmhouse\n\n' +
+          'Name: ' + name + '\n' +
+          'Phone (WhatsApp): ' + phone + '\n' +
+          'Event type: ' + eventType + '\n' +
+          'Booking slot: ' + slotLabel + '\n' +
+          'Preferred date: ' + dateDisplay +
+          (message ? '\n\nMessage:\n' + message : '')
+        );
+        window.open('https://wa.me/923070777389?text=' + text, '_blank', 'noopener,noreferrer');
+        hideModal();
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
